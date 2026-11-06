@@ -22,8 +22,8 @@ For option names/defaults, use [Configuration and Customization](Configuration-a
 
 **Steps:**
 
-1. Confirm you installed the JS file via HACS or manual copy.
-2. Confirm the Lovelace **resource URL** is correct (HACS path vs `/local/`).
+1. Confirm you installed the JS file via the Marketplace, HACS, or manual copy.
+2. Confirm the Lovelace **resource URL** is correct (Marketplace `/local/community/…` vs HACS `/hacsfiles/…` vs manual `/local/`).
 3. Reload the dashboard (or clear cache / restart HA frontend).
 
 **Expected outcome:** The card renders a header and loads data (or shows a data-related message).
@@ -71,18 +71,30 @@ debug: true
 
 ---
 
-## How-to: use YAML-only options safely (editor vs YAML)
+## How-to: add advanced options safely (editor vs YAML)
 
 **Goal:** Add advanced keys (`time_window`, formats, styling) without breaking the card.
+
+Since **v1.2.0** every option is editable in the visual editor, so you can change advanced keys in the GUI (with live preview) or in YAML — both are first-class paths.
 
 **Steps:**
 
 1. Start from a known-working minimal config.
-2. Add **one** advanced option at a time.
+2. Add **one** advanced option at a time (GUI or YAML).
 3. Reload the dashboard after each change.
 4. If it breaks, remove the last change and compare key spelling to [Configuration and Customization](Configuration-and-Customization).
 
-**Expected outcome:** The card loads; invalid keys produce visible errors (not silent ignores).
+**Expected outcome:** The card loads; invalid keys produce visible errors (not silent ignores). The editor itself does not perform inline validation — invalid values surface as the standard card error state.
+
+---
+
+## FAQ: “My expanded sections collapse / focus jumps while editing”
+
+**Symptom:** While typing in the visual editor, expanded sections collapse, focus or the caret jumps, or the form scrolls unexpectedly.
+
+**Cause:** In **v1.1.0 and earlier**, the editor’s UI state (expanded panels, focus) was tied to the config object, so HA re-renders could reset it.
+
+**Fix:** This was fixed in **v1.2.0**. The editor now keeps its UI state (expanded sections, focus, caret, scroll) **independent of the config object** — it is restored after every re-render, and passive re-renders emit no spurious `config-changed` events. If you still see this behavior, make sure you are running the **1.2.0** card build (check the release notes / Marketplace or HACS version) and clear the browser cache.
 
 ---
 
@@ -93,9 +105,11 @@ debug: true
 **Checklist:**
 
 1. Ensure you have a reference series (count ≥ 2).
-2. Ensure `show_forecast` is not `false` (remember alias `forecast`).
+2. Ensure `show_forecast` is not `false` (remember alias `forecast`) — this controls the **line on the chart**.
 3. Check gating rules: ≥ 3 completed buckets and ≥ 5% of the current period.
 4. If data is sparse or inconsistent, forecast suppression can be normal.
+
+> If the **line** is missing but the **Forecast | Total** panel is still visible, that is expected: `show_forecast` hides only the line. To hide the panel too, set `show_forecast_total_panel: false`.
 
 **Expected outcome:** Either the forecast line appears, or you can explain why it is disabled.
 
@@ -151,6 +165,10 @@ No. It requires an entity with long-term statistics.
 ### Is forecast guaranteed to show?
 
 No. It’s gated by data coverage and requires a reference window.
+
+### Why is the Forecast | Total panel still visible when I set `show_forecast: false`?
+
+Because `show_forecast` controls **only the forecast line on the chart**. The **Forecast | Total** panel is controlled separately by `show_forecast_total_panel` (shown when forecast data is available, not in single-window mode, and the flag is not `false`). To hide the panel, set `show_forecast_total_panel: false`.
 
 ### Can I use minute-level granularity?
 

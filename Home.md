@@ -6,7 +6,7 @@ Welcome to the full documentation for **Energy Horizon Card** — a Home Assista
 
 ## Documentation version
 
-**This documentation matches Energy Horizon Card `1.1.1`.**  
+**This documentation matches Energy Horizon Card `1.2.0`.**  
 When you publish the wiki after a release, update this line to the same [semver](https://github.com/hello-sebastian/energy-horizon/releases) as the bundled card (FR-014, SC-006).
 
 Canonical Markdown for all wiki pages is maintained in the repository under **`wiki-publish/`** on the default branch; [GitHub Wiki](https://github.com/hello-sebastian/energy-horizon/wiki) is updated after each release. See [Documentation Maintenance](Documentation-Maintenance).
@@ -63,3 +63,14 @@ This wiki does **not** replace [official Home Assistant documentation](https://w
 #### Maintainers
 
 - [Documentation Maintenance](Documentation-Maintenance)
+
+## License
+
+Energy Horizon
+Copyright (C) 2026 Sebastian Sikora
+https://github.com/hello-sebastian/Energy-Horizon
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.

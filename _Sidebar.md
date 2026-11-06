@@ -1,6 +1,6 @@
 ### Energy Horizon Wiki
 
-**Docs for card `1.1.1`** · [Home](Home)
+**Docs for card `1.2.0`** · [Home](Home)
 
 #### Learn & configure
 
